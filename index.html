@@ -1,1 +1,75 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PP8print</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo-container">
+            <!-- Ganti src dengan logo Anda -->
+            <img src="logo/p.jpeg" alt="Logo" id="app-logo" onerror="this.src='https://via.placeholder.com/50/8a2be2/ffffff?text=Logo'">
+            <h1>PP8print</h1>
+        </div>
+        <button id="menu-btn"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <!-- Sidebar Menu (Muncul dari kiri) -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <button id="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="menu-item active"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-pen"></i> Editor Teks</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-file-alt"></i> File Teks</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-file-pdf"></i> PDF</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-image"></i> Gambar</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-barcode"></i> Barcode</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-qrcode"></i> QR Code</a></li>
+            <li><a href="#" class="menu-item" id="settings-menu"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+    </nav>
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Status Koneksi -->
+        <div class="connection-status">
+            <span id="status-text">Printer Terputus</span>
+            <div id="status-dot" class="dot offline"></div>
+        </div>
+
+        <!-- Grid Menu Utama -->
+        <div class="grid-menu">
+            <button class="grid-item" onclick="showToast('Fitur Beranda')"><i class="fas fa-home"></i><span>Beranda</span></button>
+            <button class="grid-item" onclick="showToast('Fitur Editor Teks')"><i class="fas fa-pen"></i><span>Editor Teks</span></button>
+            <button class="grid-item" onclick="showToast('Fitur File Teks')"><i class="fas fa-file-alt"></i><span>File Teks</span></button>
+            <button class="grid-item" onclick="showToast('Fitur PDF')"><i class="fas fa-file-pdf"></i><span>PDF</span></button>
+            <button class="grid-item" onclick="showToast('Fitur Gambar')"><i class="fas fa-image"></i><span>Gambar</span></button>
+            <button class="grid-item" onclick="showToast('Fitur Pengaturan')"><i class="fas fa-cog"></i><span>Pengaturan</span></button>
+        </div>
+
+        <!-- Area Cetak (Contoh sederhana) -->
+        <div class="print-area">
+            <h3>Test Print</h3>
+            <textarea id="print-text" placeholder="Ketik sesuatu untuk dicetak..."></textarea>
+            <button id="connect-btn" class="action-btn connect">Hubungkan Printer <i class="fas fa-bluetooth"></i></button>
+            <button id="print-btn" class="action-btn print" disabled>Cetak Sekarang <i class="fas fa-print"></i></button>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Pesan</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
